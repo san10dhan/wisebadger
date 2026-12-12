@@ -1,0 +1,73 @@
+<!-- Make sure Fredoka font is loaded in your HTML <head> or CSS -->
+<svg 
+  xmlns="http://www.w3.org/2000/svg" 
+  viewBox="0 0 385 110" 
+  width="210" 
+  height="60" 
+  role="img" 
+  aria-label="WiseBadger Home Budget Manager"
+  style="overflow: visible;"
+>
+  <defs>
+    <!-- Clip path so the tail stripes stay cleanly inside the tail outline -->
+    <clipPath id="badger-tail-clip">
+      <path d="M 332,64 C 362,68 374,88 356,100 C 340,110 310,108 292,98 L 297,94 L 290,91 L 296,87 C 314,93 336,92 344,84 C 350,78 342,71 329,69 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- BADGER EARS & 3 HAIRS ABOVE 'W' -->
+  <g stroke="#1E293B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Left Outer Ear -->
+    <path d="M 13,34 C 9,20 22,14 29,25" fill="#FFFFFF" />
+    <!-- Left Inner Ear -->
+    <path d="M 16,32 C 14,24 21,21 25,26" fill="#15803D" stroke="none" />
+
+    <!-- Right Outer Ear -->
+    <path d="M 55,25 C 62,14 75,20 71,34" fill="#FFFFFF" />
+    <!-- Right Inner Ear -->
+    <path d="M 59,26 C 63,21 70,24 68,32" fill="#15803D" stroke="none" />
+
+    <!-- Top Head Curve with 3 Hair Tufts -->
+    <path d="M 29,25 Q 34,23 37,24 L 39,18 L 42,23 L 45,17 L 47,23 L 50,19 L 51,24 Q 53,24 55,25" />
+  </g>
+
+  <!-- MAIN WORDMARK: WISEBADGER -->
+  <text 
+    x="12" 
+    y="76" 
+    font-family="'Fredoka', 'Quicksand', sans-serif" 
+    font-weight="600" 
+    font-size="52" 
+    letter-spacing="1.5" 
+    fill="#1E293B"
+  >
+    WISE<tspan fill="#15803D">BADGER</tspan>
+  </text>
+
+  <!-- STRIPED BADGER TAIL SWEEPING FROM 'R' -->
+  <g>
+    <!-- Base Tail Fill -->
+    <path 
+      d="M 332,64 C 362,68 374,88 356,100 C 340,110 310,108 292,98 L 297,94 L 290,91 L 296,87 C 314,93 336,92 344,84 C 350,78 342,71 329,69 Z" 
+      fill="#E2E8F0" 
+    />
+    
+    <!-- Alternating Dark Stripes Clipped Inside Tail -->
+    <g clip-path="url(#badger-tail-clip)" fill="#1E293B">
+      <path d="M 342,66 L 355,72 L 346,82 L 335,74 Z" />
+      <path d="M 353,82 L 368,86 L 360,99 L 347,91 Z" />
+      <path d="M 332,91 L 343,106 L 329,108 L 322,92 Z" />
+      <path d="M 309,90 L 315,107 L 302,104 L 300,89 Z" />
+    </g>
+
+    <!-- Crisp Outer Outline of Tail -->
+    <path 
+      d="M 332,64 C 362,68 374,88 356,100 C 340,110 310,108 292,98 L 297,94 L 290,91 L 296,87 C 314,93 336,92 344,84 C 350,78 342,71 329,69" 
+      fill="none" 
+      stroke="#1E293B" 
+      stroke-width="3.2" 
+      stroke-linecap="round" 
+      stroke-linejoin="round" 
+    />
+  </g>
+</svg>
