@@ -1,0 +1,73 @@
+<div class="dashboard">
+  <!-- Page Heading -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="page-heading mb-1">Dashboard</h2>
+      <p class="text-muted mb-0">Here's what's happening with your household finances.</p>
+    </div>
+
+    <button class="btn btn-success">+ Add Expense</button>
+  </div>
+
+  <!-- Financial Overview -->
+  <section class="mb-4">
+    <h5 class="section-heading mb-3">Financial Overview</h5>
+
+    <div class="row g-3">
+      @for (summary of financialSummaries; track summary.id) {
+        <div class="col-12 col-sm-6 col-xl-3">
+          <app-financial-summary-card [summary]="summary"></app-financial-summary-card>
+        </div>
+      }
+    </div>
+    <!--Spending overview-->
+    <div class="row mt-4">
+      <div class="col-12">
+        <app-spending-overview />
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Content -->
+  <div class="row g-3">
+    <div class="col-12 col-xl-8">
+      <div class="card dashboard-card h-100">
+        <div class="card-body">
+          <h5 class="section-heading">Spending Overview</h5>
+
+          <p class="text-muted mb-0">Your monthly spending insights will appear here.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-xl-4">
+      <!-- <div class="card dashboard-card h-100">
+        <div class="card-body">
+          <h5 class="section-heading">Budget Summary</h5>
+
+          <p class="text-muted mb-0">Your household budget information will appear here.</p>
+        </div>
+      </div> -->
+      <div class="col-12 col-xl-4">
+        <app-card title="Budget Summary">
+          <div card-header>
+            <h5 class="section-heading mb-0">Monthly Budget</h5>
+          </div>
+
+          <h3 class="text-success">₹25,000</h3>
+
+          <p class="text-muted">Your household budget is on track.</p>
+
+          <div card-footer>
+            <button class="btn btn-sm btn-outline-success">View Details</button>
+          </div>
+        </app-card>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-4">
+    <div class="col-12">
+      <app-dynamic-insights />
+    </div>
+  </div>
+</div>

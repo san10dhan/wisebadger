@@ -1,0 +1,107 @@
+<div class="grocery-form">
+  <div class="form-header mb-4">
+    <h5 class="fw-bold mb-1">
+      {{ grocery ? 'Edit Grocery Item' : 'Add Grocery Item' }}
+    </h5>
+    <p class="text-muted mb-0">Enter your household grocery details.</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="row g-3">
+      <!-- Item Name -->
+      <div class="col-12">
+        <label class="form-label">Item Name *</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="name"
+          placeholder="e.g. Basmati Rice"
+        />
+
+        @if (form.controls.name.touched && form.controls.name.invalid) {
+          <small class="text-danger">Please enter a valid item name.</small>
+        }
+      </div>
+
+      <!-- Category -->
+      <div class="col-md-6">
+        <label class="form-label">Category *</label>
+        <select class="form-select" formControlName="category">
+          @for (category of categories; track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Status -->
+      <div class="col-md-6">
+        <label class="form-label">Status *</label>
+        <select class="form-select" formControlName="status">
+          <option value="Purchased">Purchased</option>
+          <option value="Pending">Pending</option>
+        </select>
+      </div>
+
+      <!-- Quantity -->
+      <div class="col-md-4">
+        <label class="form-label">Quantity *</label>
+        <input
+          type="number"
+          class="form-control"
+          formControlName="quantity"
+          min="0.01"
+          step="0.01"
+        />
+      </div>
+
+      <!-- Unit -->
+      <div class="col-md-4">
+        <label class="form-label">Unit *</label>
+        <select class="form-select" formControlName="unit">
+          <option value="kg">Kilogram</option>
+          <option value="gram">Gram</option>
+          <option value="litres">Litre</option>
+          <option value="ml">Millilitre</option>
+          <option value="piece">Piece</option>
+          <option value="packet">Packet</option>
+          <option value="dozen">Dozen</option>
+          <option value="box">Box</option>
+        </select>
+      </div>
+
+      <!-- Price -->
+      <div class="col-md-4">
+        <label class="form-label">Total Price (₹) *</label>
+        <input type="number" class="form-control" formControlName="price" min="0" step="0.01" />
+      </div>
+
+      <!-- Date -->
+      <div class="col-12">
+        <label class="form-label">Purchase Date *</label>
+        <input type="date" class="form-control" formControlName="purchaseDate" />
+      </div>
+
+      <!-- Notes -->
+      <div class="col-12">
+        <label class="form-label">Notes</label>
+        <textarea
+          class="form-control"
+          rows="3"
+          formControlName="notes"
+          placeholder="Additional information (optional)"
+        >
+        </textarea>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="d-flex justify-content-end gap-2 mt-4">
+      <button type="button" class="btn btn-light" (click)="cancel.emit()">Cancel</button>
+
+      <button type="submit" class="btn btn-primary px-4">
+        <i class="bi bi-check2 me-2"></i>
+        {{ grocery ? 'Update Item' : 'Save Item' }}
+      </button>
+    </div>
+  </form>
+</div>

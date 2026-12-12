@@ -1,0 +1,231 @@
+<div class="container-fluid wishlist-page">
+  <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+      <h2 class="fw-bold mb-1">Wishlist & Savings Goals</h2>
+      <p class="text-muted mb-0">Plan your purchases and achieve your financial goals.</p>
+    </div>
+
+    <span class="wishlist-badge">Future Planning</span>
+  </div>
+
+  <!-- Summary -->
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="summary-card">
+        <span>Wishlist Value</span>
+        <h3>{{ totalWishlistValue() | currency: 'INR' : 'symbol' : '1.0-0' }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="summary-card">
+        <span>Total Saved</span>
+        <h3 class="text-success">
+          {{ totalSaved() | currency: 'INR' : 'symbol' : '1.0-0' }}
+        </h3>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="summary-card">
+        <span>Remaining Savings</span>
+        <h3 class="text-warning">
+          {{ remainingAmount() | currency: 'INR' : 'symbol' : '1.0-0' }}
+        </h3>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="summary-card">
+        <span>Purchased Items</span>
+        <h3>{{ completedItems() }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overall Progress -->
+
+  <div class="content-card mb-4">
+    <div class="d-flex justify-content-between mb-3">
+      <div>
+        <h5 class="fw-bold mb-1">Overall Savings Progress</h5>
+        <small class="text-muted">Progress across active wishlist goals</small>
+      </div>
+
+      <h5 class="text-primary fw-bold">{{ overallProgress() }}%</h5>
+    </div>
+
+    <div
+      class="progress savings-progress"
+      role="progressbar"
+      [attr.aria-valuenow]="overallProgress()"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-label="Overall savings progress"
+    >
+      <div class="progress-bar" [style.width.%]="overallProgress()"></div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-2">
+      <small class="text-muted">
+        Saved: {{ totalSaved() | currency: 'INR' : 'symbol' : '1.0-0' }}
+      </small>
+
+      <small class="text-muted">
+        Remaining:
+        {{ remainingAmount() | currency: 'INR' : 'symbol' : '1.0-0' }}
+      </small>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Wishlist Items -->
+
+    <div class="col-lg-8">
+      <div class="content-card">
+        <div class="d-flex justify-content-between mb-3">
+          <h5 class="fw-bold">My Wishlist</h5>
+          <span class="text-muted">{{ items().length }} items</span>
+        </div>
+
+        @for (item of items(); track item.id) {
+          <div class="wishlist-item">
+            <div class="item-icon">
+              {{
+                item.category === 'Electronics'
+                  ? '💻'
+                  : item.category === 'Travel'
+                    ? '✈️'
+                    : item.category === 'Home Appliances'
+                      ? '🏠'
+                      : '🎯'
+              }}
+            </div>
+
+            <div class="item-details flex-grow-1">
+              <div class="d-flex justify-content-between flex-wrap gap-2">
+                <div>
+                  <h6 class="fw-bold mb-1">{{ item.title }}</h6>
+
+                  <small class="text-muted">
+                    {{ item.category }} · Target {{ item.targetDate | date: 'dd MMM yyyy' }}
+                  </small>
+                </div>
+
+                <span
+                  class="priority"
+                  [class.high]="item.priority === 'High'"
+                  [class.medium]="item.priority === 'Medium'"
+                  [class.low]="item.priority === 'Low'"
+                >
+                  {{ item.priority }} Priority
+                </span>
+              </div>
+
+              <div class="d-flex justify-content-between mt-3">
+                <small class="text-muted">
+                  Saved: {{ item.savedAmount | currency: 'INR' : 'symbol' : '1.0-0' }}
+                </small>
+
+                <small class="fw-semibold"> {{ getProgress(item) }}% </small>
+              </div>
+
+              <div class="progress item-progress mt-2">
+                <div class="progress-bar" [style.width.%]="getProgress(item)"></div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+                <strong>
+                  {{ item.targetAmount | currency: 'INR' : 'symbol' : '1.0-0' }}
+                </strong>
+
+                @if (item.purchased) {
+                  <span class="purchased-badge">✓ Purchased</span>
+                } @else {
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary" (click)="updateSavings(item.id)">
+                      Update Savings
+                    </button>
+
+                    <button class="btn btn-sm btn-outline-success" (click)="markPurchased(item.id)">
+                      Purchased
+                    </button>
+
+                    <button
+                      class="btn btn-sm btn-outline-danger"
+                      (click)="deleteItem(item.id)"
+                      aria-label="Delete wishlist item"
+                    >
+                      ×
+                    </button>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        } @empty {
+          <p class="text-muted text-center py-4">
+            Your wishlist is empty. Start planning your purchases!
+          </p>
+        }
+      </div>
+    </div>
+
+    <!-- Add Wishlist Item -->
+
+    <div class="col-lg-4">
+      <div class="content-card">
+        <h5 class="fw-bold mb-3">Add Wishlist Item</h5>
+
+        <form [formGroup]="wishlistForm" (ngSubmit)="addItem()">
+          <div class="mb-3">
+            <label class="form-label">Item Name</label>
+            <input class="form-control" formControlName="title" placeholder="e.g. New Laptop" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select class="form-select" formControlName="category">
+              <option>Electronics</option>
+              <option>Home Appliances</option>
+              <option>Travel</option>
+              <option>Furniture</option>
+              <option>Vehicle</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Target Amount (₹)</label>
+            <input type="number" class="form-control" formControlName="targetAmount" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Already Saved (₹)</label>
+            <input type="number" class="form-control" formControlName="savedAmount" />
+            @if (wishlistForm.controls.savedAmount.hasError('exceedsTarget')) {
+              <small class="text-danger"> Savings cannot exceed the target amount. </small>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Target Purchase Date</label>
+            <input type="date" class="form-control" formControlName="targetDate" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Priority</label>
+            <select class="form-select" formControlName="priority">
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary w-100" type="submit">+ Add Wishlist Item</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

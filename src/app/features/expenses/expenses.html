@@ -1,0 +1,240 @@
+<div class="container-fluid expenses-page">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">Expenses & Bills</h2>
+      <p class="text-muted mb-0">Manage your household finances.</p>
+    </div>
+
+    <span class="badge bg-success-subtle text-success p-2"> December 2026 </span>
+  </div>
+
+  <!-- Financial Summary -->
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="summary-card">
+        <span>Total Expenses</span>
+        <h3>{{ totalExpenses() | currency: 'INR' : 'symbol' : '1.0-0' }}</h3>
+        <small>Recorded spending</small>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="summary-card">
+        <span>Total Bills</span>
+        <h3>{{ totalBills() | currency: 'INR' : 'symbol' : '1.0-0' }}</h3>
+        <small>All utility bills</small>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="summary-card">
+        <span>Pending Bills</span>
+        <h3 class="text-warning">
+          {{ pendingBills() | currency: 'INR' : 'symbol' : '1.0-0' }}
+        </h3>
+        <small>Awaiting payment</small>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="summary-card">
+        <span>Paid Bills</span>
+        <h3 class="text-success">
+          {{ paidBills() | currency: 'INR' : 'symbol' : '1.0-0' }}
+        </h3>
+        <small>Successfully paid</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Expenses -->
+
+    <div class="col-lg-7">
+      <div class="content-card mb-4">
+        <div class="section-heading">
+          <h5>Recent Expenses</h5>
+          <span>{{ expenses().length }} records</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Expense</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (expense of expenses(); track expense.id) {
+                <tr>
+                  <td class="fw-semibold">{{ expense.title }}</td>
+                  <td>
+                    <span class="category-badge">
+                      {{ expense.category }}
+                    </span>
+                  </td>
+                  <td>{{ expense.date | date: 'dd MMM' }}</td>
+                  <td class="fw-semibold">
+                    {{ expense.amount | currency: 'INR' : 'symbol' : '1.0-0' }}
+                  </td>
+                  <td>
+                    <button
+                      class="btn btn-sm btn-outline-danger"
+                      (click)="deleteExpense(expense.id)"
+                      aria-label="Delete expense"
+                    >
+                      ×
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="text-center text-muted py-4">No expenses recorded.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Add Expense -->
+
+      <div class="content-card">
+        <h5 class="mb-3">Add New Expense</h5>
+
+        <form [formGroup]="expenseForm" (ngSubmit)="addExpense()">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Expense Name</label>
+              <input
+                class="form-control"
+                formControlName="title"
+                placeholder="e.g. Grocery shopping"
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Category</label>
+              <select class="form-select" formControlName="category">
+                <option>Grocery</option>
+                <option>Rent</option>
+                <option>Transport</option>
+                <option>Shopping</option>
+                <option>Healthcare</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Amount (₹)</label>
+              <input
+                type="number"
+                class="form-control"
+                formControlName="amount"
+                placeholder="Enter amount"
+              />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Date</label>
+              <input type="date" class="form-control" formControlName="date" />
+            </div>
+
+            <div class="col-12">
+              <button class="btn btn-primary w-100" type="submit">+ Add Expense</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bills -->
+
+    <div class="col-lg-5">
+      <div class="content-card mb-4">
+        <div class="section-heading">
+          <h5>Bills & Utilities</h5>
+          <span>{{ bills().length }} bills</span>
+        </div>
+
+        @for (bill of bills(); track bill.id) {
+          <div class="bill-item">
+            <div>
+              <h6>{{ bill.title }}</h6>
+
+              <small class="text-muted"> Due: {{ bill.dueDate | date: 'dd MMM yyyy' }} </small>
+
+              <div>
+                <span
+                  class="status-badge"
+                  [class.paid]="bill.status === 'Paid'"
+                  [class.pending]="bill.status === 'Pending'"
+                  [class.overdue]="bill.status === 'Overdue'"
+                >
+                  {{ bill.status }}
+                </span>
+              </div>
+            </div>
+
+            <div class="text-end">
+              <h6>
+                {{ bill.amount | currency: 'INR' : 'symbol' : '1.0-0' }}
+              </h6>
+
+              @if (bill.status !== 'Paid') {
+                <button class="btn btn-sm btn-outline-success" (click)="markAsPaid(bill.id)">
+                  Mark Paid
+                </button>
+              }
+            </div>
+          </div>
+        } @empty {
+          <p class="text-muted">No bills added.</p>
+        }
+      </div>
+
+      <!-- Add Bill -->
+
+      <div class="content-card">
+        <h5 class="mb-3">Add Utility Bill</h5>
+
+        <form [formGroup]="billForm" (ngSubmit)="addBill()">
+          <div class="mb-3">
+            <label class="form-label">Bill Name</label>
+            <input class="form-control" formControlName="title" placeholder="Electricity bill" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select class="form-select" formControlName="category">
+              <option>Electricity</option>
+              <option>Water</option>
+              <option>Gas</option>
+              <option>Internet</option>
+              <option>Mobile</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Amount (₹)</label>
+            <input type="number" class="form-control" formControlName="amount" />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Due Date</label>
+            <input type="date" class="form-control" formControlName="dueDate" />
+          </div>
+
+          <button class="btn btn-primary w-100" type="submit">+ Add Bill</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

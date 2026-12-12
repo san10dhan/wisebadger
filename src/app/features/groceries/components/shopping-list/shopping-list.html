@@ -1,0 +1,140 @@
+<div class="shopping-page container-fluid py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold">Shopping List</h2>
+      <p class="text-muted">Plan your household shopping.</p>
+    </div>
+    <a routerLink="/groceries" class="btn btn-outline-primary"> Back to Groceries </a>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="shopping-card">
+        <span>Pending Items</span>
+        <h3>{{ pendingItems().length }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="shopping-card">
+        <span>Purchased Items</span>
+        <h3>{{ purchasedItems().length }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="shopping-card">
+        <span>Estimated Cost</span>
+        <h3>{{ totalCost() | currency: 'INR' : 'symbol' : '1.0-0' }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <div class="shopping-card mb-4">
+    <h5 class="fw-bold mb-3">Add Shopping Item</h5>
+
+    <form (ngSubmit)="addItem()" class="row g-3">
+      <div class="col-md-3">
+        <input
+          class="form-control"
+          placeholder="Item name"
+          name="name"
+          [(ngModel)]="name"
+          required
+        />
+      </div>
+
+      <div class="col-md-2">
+        <select class="form-select" name="category" [(ngModel)]="category">
+          @for (cat of categories; track cat) {
+            <option [value]="cat">{{ cat }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-md-2">
+        <input
+          type="number"
+          class="form-control"
+          name="quantity"
+          [(ngModel)]="quantity"
+          min="0.01"
+          step="0.01"
+          required
+        />
+      </div>
+
+      <div class="col-md-2">
+        <input
+          type="number"
+          class="form-control"
+          name="price"
+          placeholder="Estimated ₹"
+          [(ngModel)]="price"
+          min="0"
+          step="0.01"
+          required
+        />
+      </div>
+
+      <div class="col-md-1">
+        <select class="form-select" name="unit" [(ngModel)]="unit">
+          <option value="kg">Kg</option>
+          <option value="litres">L</option>
+          <option value="piece">Pc</option>
+          <option value="packet">Pkt</option>
+        </select>
+      </div>
+
+      <div class="col-md-2">
+        <button class="btn btn-primary w-100" type="submit">
+          <i class="bi bi-plus-lg me-1"></i> Add
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="shopping-card">
+    <h5 class="fw-bold mb-3">Shopping Items</h5>
+
+    @for (item of items(); track item.id) {
+      <div class="shopping-item d-flex align-items-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <input
+            type="checkbox"
+            class="form-check-input"
+            [checked]="item.isPurchased"
+            (change)="toggleItem(item.id)"
+            [attr.aria-label]="'Mark ' + item.name + ' as purchased'"
+          />
+
+          <div>
+            <h6 class="mb-1" [class.text-decoration-line-through]="item.isPurchased">
+              {{ item.name }}
+            </h6>
+            <small class="text-muted">
+              {{ item.category }} · {{ item.quantity }} {{ item.unit }}
+            </small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <strong>{{ item.estimatedPrice | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
+
+          <button
+            class="btn btn-sm btn-light text-danger"
+            (click)="deleteItem(item.id)"
+            [attr.aria-label]="'Delete ' + item.name"
+          >
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    } @empty {
+      <div class="text-center py-5 text-muted">
+        <i class="bi bi-cart3 fs-1"></i>
+        <p class="mt-2 mb-0">Your shopping list is empty.</p>
+      </div>
+    }
+  </div>
+</div>

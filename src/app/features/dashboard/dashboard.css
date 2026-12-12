@@ -1,0 +1,45 @@
+.dashboard {
+  width: 100%;
+}
+
+.page-heading {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.section-heading {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.financial-card,
+.dashboard-card {
+  border: 1px solid var(--wb-border);
+  border-radius: var(--wb-radius-card);
+  background: var(--wb-card);
+  box-shadow: var(--wb-card-shadow);
+}
+
+.financial-card {
+  transition: transform var(--wb-transition);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.card-label {
+  color: var(--wb-muted);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.financial-value {
+  color: var(--wb-charcoal);
+  font-family: 'Inter', sans-serif;
+  font-size: 25px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 8px;
+}

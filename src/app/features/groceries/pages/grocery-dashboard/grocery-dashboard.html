@@ -1,0 +1,209 @@
+<div class="grocery-dashboard container-fluid py-4">
+  <!-- Header -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+    <div>
+      <h2 class="fw-bold mb-1">Grocery Management</h2>
+      <p class="text-muted mb-0">Manage your household shopping and grocery expenses.</p>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button routerLink="/groceries/shopping-list" class="btn btn-outline-primary">
+        <i class="bi bi-cart3 me-2"></i>
+
+        Shopping List
+      </button>
+
+      <button class="btn btn-primary" (click)="openAddForm()">
+        <i class="bi bi-plus-lg me-2"></i>
+        Add Grocery
+      </button>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="summary-card">
+        <div class="card-icon purple">
+          <i class="bi bi-cart-check"></i>
+        </div>
+
+        <p>Total Spent</p>
+        <h3>{{ summary().totalSpent | currency: 'INR' : 'symbol' : '1.0-0' }}</h3>
+        <span class="text-muted">This month</span>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="summary-card">
+        <div class="card-icon blue">
+          <i class="bi bi-wallet2"></i>
+        </div>
+
+        <p>Monthly Budget</p>
+        <h3>{{ summary().monthlyBudget | currency: 'INR' : 'symbol' : '1.0-0' }}</h3>
+        <span class="text-muted">Allocated budget</span>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="summary-card">
+        <div class="card-icon green">
+          <i class="bi bi-piggy-bank"></i>
+        </div>
+
+        <p>Remaining Budget</p>
+        <h3>{{ summary().remainingBudget | currency: 'INR' : 'symbol' : '1.0-0' }}</h3>
+        <span class="text-muted">Available balance</span>
+      </div>
+    </div>
+
+    <div class="col-12 col-sm-6 col-xl-3">
+      <div class="summary-card">
+        <div class="card-icon orange">
+          <i class="bi bi-bag"></i>
+        </div>
+
+        <p>Pending Items</p>
+        <h3>{{ summary().pendingItems }}</h3>
+        <span class="text-muted">Awaiting purchase</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Budget Progress -->
+  <div class="row g-3 mb-4">
+    <div class="col-12">
+      <div class="dashboard-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h5 class="fw-bold mb-1">Grocery Budget Overview</h5>
+            <p class="text-muted mb-0">Monthly budget utilization</p>
+          </div>
+
+          <span class="badge rounded-pill bg-primary-subtle text-primary">
+            {{ utilization().toFixed(1) }}% Used
+          </span>
+        </div>
+
+        <div class="progress budget-progress">
+          <div
+            class="progress-bar"
+            role="progressbar"
+            [style.width.%]="Math.min(utilization(), 100)"
+            [attr.aria-valuenow]="utilization()"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          ></div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-2">
+          <small class="text-muted">
+            Spent: {{ summary().totalSpent | currency: 'INR' : 'symbol' : '1.0-0' }}
+          </small>
+
+          <small class="text-muted">
+            Budget: {{ summary().monthlyBudget | currency: 'INR' : 'symbol' : '1.0-0' }}
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Grocery Items -->
+  <div class="dashboard-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h5 class="fw-bold mb-1">Recent Grocery Items</h5>
+        <p class="text-muted mb-0">Your household grocery activity</p>
+      </div>
+
+      <span class="badge bg-light text-dark"> {{ items().length }} Items </span>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table align-middle grocery-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Date</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (item of items(); track item.id) {
+            <tr>
+              <td class="fw-semibold">{{ item.name }}</td>
+              <td>{{ item.category }}</td>
+              <td>{{ item.quantity }} {{ item.unit }}</td>
+              <td>{{ item.purchaseDate | date: 'dd MMM yyyy' }}</td>
+              <td class="fw-semibold">
+                {{ item.price | currency: 'INR' : 'symbol' : '1.0-0' }}
+              </td>
+
+              <td>
+                <span
+                  class="badge"
+                  [class.bg-success-subtle]="item.status === 'Purchased'"
+                  [class.text-success]="item.status === 'Purchased'"
+                  [class.bg-warning-subtle]="item.status === 'Pending'"
+                  [class.text-warning-emphasis]="item.status === 'Pending'"
+                >
+                  {{ item.status }}
+                </span>
+              </td>
+
+              <td>
+                <div class="d-flex gap-2">
+                  <button
+                    class="btn btn-sm btn-light"
+                    title="Toggle purchase status"
+                    (click)="toggleStatus(item.id)"
+                  >
+                    <i class="bi bi-check2"></i>
+                  </button>
+
+                  <button
+                    class="btn btn-sm btn-light text-danger"
+                    title="Delete item"
+                    (click)="deleteItem(item.id)"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </button>
+                  <button
+                    class="btn btn-sm btn-light"
+                    title="Edit item"
+                    (click)="openEditForm(item)"
+                  >
+                    <i class="bi bi-pencil"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="text-center py-5 text-muted">No grocery items found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+@if (showForm) {
+  <div class="form-overlay" (click)="closeForm()">
+    <div class="form-modal" (click)="$event.stopPropagation()">
+      <app-grocery-form
+        [grocery]="selectedGrocery"
+        (save)="saveGrocery($event)"
+        (cancel)="closeForm()"
+      >
+      </app-grocery-form>
+    </div>
+  </div>
+}

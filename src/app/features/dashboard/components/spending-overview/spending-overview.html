@@ -1,0 +1,201 @@
+<section class="spending-overview">
+  <!-- Monthly Spending Summary -->
+
+  <div class="row g-3 mb-4 spending-summary">
+    <div class="col-12 col-md-4">
+      <div class="summary-card">
+        <div class="summary-label">Total Spent</div>
+        <h4 class="summary-value">₹24,580</h4>
+        <span class="summary-caption"> <i class="bi bi-wallet2"></i> Current month </span>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="summary-card">
+        <div class="summary-label">Last Month</div>
+        <h4 class="summary-value">₹21,300</h4>
+        <span class="summary-caption"> <i class="bi bi-calendar3"></i> Previous month </span>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="summary-card">
+        <div class="summary-label">Spending Change</div>
+        <h4 class="summary-value text-danger">+15.4%</h4>
+        <span class="summary-caption text-danger">
+          <i class="bi bi-graph-up-arrow"></i>
+          Compared to last month
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spending Chart Section -->
+
+  <div class="chart-section">
+    <div class="period-selector d-flex gap-2 mb-3">
+      @for (period of periods; track period.value) {
+        <button
+          type="button"
+          class="period-btn"
+          [class.active]="selectedPeriod() === period.value"
+          [attr.aria-pressed]="selectedPeriod() === period.value"
+          (click)="onPeriodChange(period.value)"
+        >
+          {{ period.label }}
+        </button>
+      }
+    </div>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div>
+        <h6 class="chart-title mb-1">Monthly Spending Trend</h6>
+        <p class="chart-subtitle mb-0">Your household expenses over time</p>
+      </div>
+
+      <span class="chart-period-label">
+        <i class="bi bi-calendar3 me-1"></i>
+        {{ selectedPeriod() }}
+      </span>
+    </div>
+
+    <div class="chart-container">
+      <div class="chart-wrapper">
+        <canvas #spendingChart role="img" aria-label="Monthly household spending chart">
+          Monthly household spending trend.
+        </canvas>
+      </div>
+    </div>
+  </div>
+  <!-- Spending Category Breakdown -->
+
+  <div class="category-section mt-4">
+    <div class="mb-4">
+      <h6 class="category-title mb-1">Spending by Category</h6>
+      <p class="category-subtitle mb-0">Understand where your household budget goes.</p>
+    </div>
+
+    @for (category of spendingCategories; track category.name) {
+      <div class="category-item mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div class="d-flex align-items-center gap-2">
+            <div
+              class="category-icon"
+              [style.background-color]="category.color + '18'"
+              [style.color]="category.color"
+            >
+              <i class="bi" [class]="category.icon"></i>
+            </div>
+
+            <span class="category-name">
+              {{ category.name }}
+            </span>
+          </div>
+
+          <div class="text-end">
+            <div class="category-amount">₹{{ category.amount.toLocaleString('en-IN') }}</div>
+
+            <small class="category-percentage"> {{ category.percentage }}% </small>
+          </div>
+        </div>
+
+        <div
+          class="progress category-progress"
+          role="progressbar"
+          [attr.aria-label]="category.name + ' spending'"
+          [attr.aria-valuenow]="category.percentage"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <div
+            class="progress-bar"
+            [style.width.%]="category.percentage"
+            [style.background-color]="category.color"
+          ></div>
+        </div>
+      </div>
+    }
+  </div>
+  <!-- Spending Insights -->
+
+  <div class="insights-section mt-4">
+    <div class="mb-4">
+      <h6 class="insights-title mb-1">Smart Spending Insights</h6>
+      <p class="insights-subtitle mb-0">Understand your financial habits and opportunities.</p>
+    </div>
+
+    <div class="row g-3">
+      <!-- Highest Spending -->
+      <div class="col-12 col-md-6">
+        <div class="insight-card">
+          <div class="insight-icon green">
+            <i class="bi bi-trophy"></i>
+          </div>
+
+          <div>
+            <div class="insight-label">Highest Spending</div>
+            <h5 class="insight-value">
+              {{ highestSpendingCategory().name }}
+            </h5>
+            <p class="insight-description">
+              ₹{{ highestSpendingCategory().amount.toLocaleString('en-IN') }}
+              spent in this category.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daily Average -->
+      <div class="col-12 col-md-6">
+        <div class="insight-card">
+          <div class="insight-icon blue">
+            <i class="bi bi-calendar-day"></i>
+          </div>
+
+          <div>
+            <div class="insight-label">Daily Average</div>
+            <h5 class="insight-value">₹{{ dailyAverage().toLocaleString('en-IN') }}</h5>
+            <p class="insight-description">Your average household spending per day.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly Forecast -->
+      <div class="col-12 col-md-6">
+        <div class="insight-card">
+          <div class="insight-icon orange">
+            <i class="bi bi-graph-up-arrow"></i>
+          </div>
+
+          <div>
+            <div class="insight-label">Monthly Forecast</div>
+            <h5 class="insight-value">₹{{ monthlyForecast().toLocaleString('en-IN') }}</h5>
+            <p class="insight-description">Estimated spending by month-end.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Savings Opportunity -->
+      <div class="col-12 col-md-6">
+        <div class="insight-card">
+          <div class="insight-icon purple">
+            <i class="bi bi-piggy-bank"></i>
+          </div>
+
+          <div>
+            <div class="insight-label">Budget Alert</div>
+
+            <h5 class="insight-value">₹{{ potentialSavings().toLocaleString('en-IN') }}</h5>
+
+            <p class="insight-description">
+              {{
+                potentialSavings() > 0
+                  ? 'Projected amount above your monthly budget.'
+                  : 'Your projected spending is within budget.'
+              }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

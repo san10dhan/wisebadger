@@ -1,1 +1,127 @@
 /* You can add global styles to this file, and also import other style files */
+/* ========================================
+   WiseBadger Design System
+======================================== */
+
+:root {
+  /* Brand Colors */
+  --wb-primary: #15803d;
+  --wb-primary-hover: #166534;
+  --wb-charcoal: #1e293b;
+  --wb-amber: #d97706;
+
+  /* Backgrounds */
+  --wb-background: #f8fafc;
+  --wb-surface: #ffffff;
+
+  /* Text */
+  --wb-text: #1e293b;
+  --wb-text-muted: #64748b;
+
+  /* Borders */
+  --wb-border: #e2e8f0;
+
+  /* Financial Indicators */
+  --wb-success: #15803d;
+  --wb-danger: #dc2626;
+  --wb-warning: #d97706;
+
+  /* Typography */
+  --wb-font-heading: 'Fredoka', sans-serif;
+  --wb-font-body: 'Inter', sans-serif;
+
+  /* Radius */
+  --wb-radius-card: 12px;
+  --wb-radius-control: 8px;
+
+  /* Shadows */
+  --wb-shadow-card: 0 1px 3px rgba(30, 41, 59, 0.05);
+
+  /* Transitions */
+  --wb-transition: 180ms ease;
+}
+
+/* ========================================
+   Global Styles
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--wb-background);
+  color: var(--wb-text);
+  font-family: var(--wb-font-body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--wb-charcoal);
+  font-family: var(--wb-font-heading);
+  font-weight: 500;
+}
+
+/* Financial Numbers */
+
+.financial-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons */
+
+.btn-primary {
+  --bs-btn-bg: var(--wb-primary);
+  --bs-btn-border-color: var(--wb-primary);
+  --bs-btn-hover-bg: var(--wb-primary-hover);
+  --bs-btn-hover-border-color: var(--wb-primary-hover);
+}
+
+/* Form Controls */
+
+.form-control,
+.form-select {
+  border-radius: var(--wb-radius-control);
+  border-color: var(--wb-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--wb-primary);
+  box-shadow: 0 0 0 0.2rem rgba(21, 128, 61, 0.15);
+}
+
+/* Cards */
+
+.wb-card {
+  background: var(--wb-surface);
+  border: 1px solid var(--wb-border);
+  border-radius: var(--wb-radius-card);
+  box-shadow: var(--wb-shadow-card);
+}
+
+/* Accessibility */
+
+:focus-visible {
+  outline: 2px solid var(--wb-primary);
+  outline-offset: 2px;
+}
+
+/* Transitions */
+
+button,
+a {
+  transition: var(--wb-transition);
+}

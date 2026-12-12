@@ -1,0 +1,47 @@
+.shopping-page {
+  color: #263247;
+
+  .shopping-card {
+    background: #fff;
+    padding: 22px;
+    border: 1px solid #edf0f5;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(20, 35, 60, 0.035);
+
+    span {
+      color: #718096;
+      font-size: 13px;
+    }
+
+    h3 {
+      font-size: 25px;
+      font-weight: 700;
+      margin: 8px 0 0;
+    }
+  }
+
+  .shopping-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #edf0f5;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    h6 {
+      font-weight: 600;
+    }
+  }
+
+  .form-control,
+  .form-select {
+    min-height: 42px;
+    border-radius: 9px;
+    font-size: 13px;
+  }
+
+  .btn-primary {
+    background: #6475ee;
+    border-color: #6475ee;
+  }
+}

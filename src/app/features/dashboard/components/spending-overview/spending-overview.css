@@ -1,0 +1,298 @@
+.summary-card {
+  height: 100%;
+  padding: 18px;
+  background: #fafbfc;
+  border: 1px solid #edf0f4;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #ccebdc;
+    transform: translateY(-2px);
+  }
+}
+
+.summary-label {
+  color: #8993a4;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.summary-value {
+  color: #182230;
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.summary-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #98a2b3;
+  font-size: 11px;
+  font-weight: 500;
+}
+.chart-section {
+  margin-top: 8px;
+}
+
+.chart-title {
+  color: #344054;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.chart-subtitle {
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+.chart-period-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: #f4f7f9;
+  color: #667085;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.chart-container {
+  min-height: 280px;
+  background: #fafbfc;
+  border: 1px solid #edf0f4;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-placeholder {
+  text-align: center;
+  padding: 30px;
+
+  h6 {
+    color: #344054;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  p {
+    color: #98a2b3;
+    font-size: 13px;
+  }
+}
+
+.chart-icon {
+  font-size: 32px;
+  color: #159765;
+  margin-bottom: 12px;
+}
+.chart-container {
+  min-height: 280px;
+  background: #fafbfc;
+  border: 1px solid #edf0f4;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 260px;
+}
+
+@media (max-width: 576px) {
+  .chart-container {
+    padding: 12px;
+  }
+
+  .chart-wrapper {
+    height: 220px;
+  }
+}
+.period-selector {
+  flex-wrap: wrap;
+}
+
+.period-btn {
+  border: 1px solid #e9edf2;
+  background: #ffffff;
+  color: #667085;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f4f7f9;
+  }
+
+  &.active {
+    background: #e9f7f0;
+    color: #159765;
+    border-color: #ccebdc;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #159765;
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 576px) {
+  .period-selector {
+    width: 100%;
+
+    .period-btn {
+      flex: 1;
+      padding: 8px 5px;
+    }
+  }
+}
+.category-section {
+  padding-top: 24px;
+  border-top: 1px solid #edf0f4;
+}
+
+.category-title {
+  color: #182230;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.category-subtitle {
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+.category-item {
+  &:last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+.category-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.category-name {
+  color: #344054;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.category-amount {
+  color: #182230;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.category-percentage {
+  color: #98a2b3;
+  font-size: 11px;
+}
+
+.category-progress {
+  height: 7px;
+  background: #f0f2f5;
+  border-radius: 20px;
+  overflow: hidden;
+
+  .progress-bar {
+    border-radius: 20px;
+    transition: width 0.4s ease;
+  }
+}
+.insights-section {
+  padding-top: 24px;
+  border-top: 1px solid #edf0f4;
+}
+
+.insights-title {
+  color: #182230;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.insights-subtitle {
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+.insight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  height: 100%;
+  padding: 18px;
+  background: #fafbfc;
+  border: 1px solid #edf0f4;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #ccebdc;
+    transform: translateY(-2px);
+  }
+}
+
+.insight-icon {
+  min-width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  font-size: 18px;
+
+  &.green {
+    color: #159765;
+    background: #e9f7f0;
+  }
+
+  &.blue {
+    color: #6488e5;
+    background: #edf2ff;
+  }
+
+  &.orange {
+    color: #e9a23b;
+    background: #fff5e5;
+  }
+
+  &.purple {
+    color: #9b72cf;
+    background: #f4edff;
+  }
+}
+
+.insight-label {
+  color: #8993a4;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.insight-value {
+  color: #182230;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.insight-description {
+  color: #98a2b3;
+  font-size: 11px;
+  margin-bottom: 0;
+}

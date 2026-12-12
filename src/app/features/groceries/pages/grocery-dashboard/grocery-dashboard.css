@@ -1,0 +1,149 @@
+.grocery-dashboard {
+  color: #263247;
+
+  .summary-card,
+  .dashboard-card {
+    background: #fff;
+    border: 1px solid #edf0f5;
+    border-radius: 16px;
+    padding: 22px;
+    height: 100%;
+    box-shadow: 0 4px 18px rgba(20, 35, 60, 0.035);
+  }
+
+  .summary-card {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(20, 35, 60, 0.08);
+    }
+
+    p {
+      color: #718096;
+      font-size: 14px;
+      margin: 16px 0 6px;
+    }
+
+    h3 {
+      font-size: 25px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    span {
+      font-size: 12px;
+    }
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+
+    &.purple {
+      background: #f0eaff;
+      color: #7950d8;
+    }
+
+    &.blue {
+      background: #e8f2ff;
+      color: #3182ce;
+    }
+
+    &.green {
+      background: #e5f8ee;
+      color: #269b63;
+    }
+
+    &.orange {
+      background: #fff1df;
+      color: #e58b27;
+    }
+  }
+
+  .budget-progress {
+    height: 11px;
+    border-radius: 20px;
+    background: #edf0f5;
+    overflow: hidden;
+
+    .progress-bar {
+      background: linear-gradient(90deg, #6475ee, #8b5cf6);
+      border-radius: 20px;
+      transition: width 0.3s ease;
+    }
+  }
+
+  .grocery-table {
+    margin-bottom: 0;
+
+    thead th {
+      color: #8993a4;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      border-bottom: 1px solid #edf0f5;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding-top: 16px;
+      padding-bottom: 16px;
+      font-size: 13px;
+      border-bottom-color: #f1f3f7;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .grocery-dashboard {
+    .summary-card,
+    .dashboard-card {
+      padding: 16px;
+    }
+
+    .summary-card h3 {
+      font-size: 21px;
+    }
+  }
+}
+.form-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.form-modal {
+  width: 100%;
+  max-width: 650px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 576px) {
+  .form-modal {
+    padding: 18px;
+  }
+}

@@ -1,0 +1,34 @@
+.grocery-form {
+  .form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #344054;
+    margin-bottom: 7px;
+  }
+
+  .form-control,
+  .form-select {
+    min-height: 44px;
+    border-radius: 9px;
+    border-color: #e4e8ef;
+    font-size: 13px;
+
+    &:focus {
+      border-color: #6475ee;
+      box-shadow: 0 0 0 3px rgba(100, 117, 238, 0.1);
+    }
+  }
+
+  textarea.form-control {
+    min-height: auto;
+  }
+
+  .btn-primary {
+    background: #6475ee;
+    border-color: #6475ee;
+
+    &:hover {
+      background: #5264dc;
+    }
+  }
+}
