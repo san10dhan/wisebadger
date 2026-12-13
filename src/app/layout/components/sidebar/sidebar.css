@@ -1,69 +1,229 @@
+/* ========================================================== WISEBADGER – SIDEBAR Modern SaaS Navigation | Responsive | Accessible ========================================================== */
+
+/* ==========================================================
+
+SIDEBAR CONTAINER ========================================================== */
+
 .sidebar {
-  width: 250px;
-  min-height: 100vh;
-  background: #ffffff;
-  border-right: 1px solid #edf0f4;
-  padding: 24px 16px;
+  position: relative;
 
   display: flex;
+  flex: 0 0 250px;
   flex-direction: column;
-  flex-shrink: 0;
+
+  width: 250px;
+  min-width: 250px;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: 1.5rem 1rem;
+
+  background-color: var(--wb-surface, #ffffff);
+
+  border-right: 1px solid var(--wb-border, #e2e8f0);
+
+  color: var(--wb-text, #1e293b);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--wb-border-strong, #cbd5e1) transparent;
 }
+
+/* ==========================================================
+
+BRAND SECTION ========================================================== */
 
 .brand {
   display: flex;
   align-items: center;
-  margin-bottom: 42px;
-  padding-left: 8px;
+
+  min-height: 40px;
+
+  margin-bottom: 2.5rem;
+  padding-left: 0.5rem;
 }
 
 .brand-logo {
-  width: 210px;
-  height: auto;
-  max-width: 100%;
   display: block;
+
+  width: min(210px, 100%);
+  max-width: 100%;
+
+  height: auto;
+
+  object-fit: contain;
 }
 
+/* ==========================================================
+
+NAVIGATION SECTION LABEL ========================================================== */
+
 .navigation-label {
-  font-size: 11px;
+  margin: 0 0 0.75rem 0.625rem;
+
+  color: var(--wb-text-muted, #64748b);
+
+  font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 1px;
-  color: #9aa4b2;
-  margin: 0 0 12px 10px;
+
+  letter-spacing: 0.075em;
+  line-height: 1.4;
+
+  text-transform: uppercase;
 }
+
+/* ==========================================================
+
+NAVIGATION LINKS ========================================================== */
 
 .nav-link {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px;
-  margin-bottom: 5px;
 
-  color: #64748b;
-  border-radius: 9px;
-  font-size: 14px;
+  gap: 0.75rem;
+
+  width: 100%;
+  min-height: 44px;
+
+  padding: 0.6875rem 0.75rem;
+  margin-bottom: 0.3125rem;
+
+  border-radius: var(--wb-radius-control, 0.5rem);
+
+  color: var(--wb-text-secondary, #475569);
+
+  font-size: 0.875rem;
   font-weight: 500;
 
+  line-height: 1.5;
+
   text-decoration: none;
-  transition: all 0.2s ease;
+
+  transition:
+    background-color var(--wb-transition, 180ms ease),
+    color var(--wb-transition, 180ms ease),
+    box-shadow var(--wb-transition, 180ms ease);
+
+  /* Navigation icons */
 
   span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 20px;
+
     width: 20px;
+    min-width: 20px;
+
     text-align: center;
   }
 
+  /* Hover state */
+
   &:hover {
-    background: #f0fdf6;
-    color: #16a36a;
+    background-color: var(--wb-primary-light, #dcfce7);
+
+    color: var(--wb-primary-hover, #166534);
   }
 
+  /* Active navigation state */
+
   &.active {
-    background: #eaf8f0;
-    color: #138653;
+    background-color: #dcfce7;
+
+    color: #166534;
+
     font-weight: 600;
+  }
+
+  /* Keyboard accessibility */
+
+  &:focus-visible {
+    outline: 2px solid var(--wb-primary, #15803d);
+    outline-offset: 2px;
+
+    box-shadow: none;
   }
 }
 
+/* ==========================================================
+
+SIDEBAR FOOTER ========================================================== */
+
 .sidebar-footer {
   margin-top: auto;
+
+  padding-top: 1.5rem;
+}
+
+/* ==========================================================
+
+RESPONSIVE – TABLETS ========================================================== */
+
+@media (max-width: 991.98px) {
+  .sidebar {
+    flex-basis: 230px;
+
+    width: 230px;
+    min-width: 230px;
+
+    padding: 1.25rem 0.875rem;
+  }
+
+  .brand {
+    margin-bottom: 2rem;
+  }
+
+  .brand-logo {
+    width: 190px;
+  }
+}
+
+/* ==========================================================
+
+RESPONSIVE – MOBILE ========================================================== */
+
+@media (max-width: 767.98px) {
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+
+    min-height: auto;
+
+    flex: 0 0 auto;
+
+    padding: 1rem;
+
+    border-right: none;
+    border-bottom: 1px solid var(--wb-border, #e2e8f0);
+
+    overflow: visible;
+  }
+
+  .brand {
+    margin-bottom: 1.25rem;
+  }
+
+  .brand-logo {
+    width: 180px;
+  }
+
+  .sidebar-footer {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+  }
+}
+
+/* ==========================================================
+
+REDUCED MOTION ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link {
+    transition: none;
+  }
 }

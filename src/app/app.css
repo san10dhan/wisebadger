@@ -1,18 +1,70 @@
+/* ========================================================== WISEBADGER – APPLICATION ROOT Responsive | Modern CSS | Accessibility ========================================================== */
+
+/* Application Host */
+
 :host {
   display: block;
+
+  width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
+
+  overflow-x: clip;
 }
 
+/* Application Container */
+
 .app-container {
-  min-height: 100vh;
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
   width: 100%;
+  min-width: 0;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
   background-color: var(--wb-background, #f8fafc);
+  color: var(--wb-text, #1e293b);
 }
+
+/* Global Loading Overlay */
+
 .global-loader {
   position: fixed;
   inset: 0;
+
   z-index: 9999;
+
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.65);
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: var(--wb-space-4, 1rem);
+
+  background: rgba(248, 250, 252, 0.88);
+
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* Accessibility: Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .global-loader {
+    scroll-behavior: auto;
+  }
+}
+
+/* Small Screen Adjustments */
+
+@media (max-width: 575.98px) {
+  .global-loader {
+    padding: var(--wb-space-3, 0.75rem);
+  }
 }
